@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>K-Fluency — Learn Korean</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5" id="meta-theme-color">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="K-Fluency">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ AUTH VIEW ═══════════════════ -->
+  <div id="view-auth" class="view">
+    <div class="auth-bg">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-k">K-</span><span class="logo-en">Fluency</span>
+        </div>
+        <div class="auth-greeting">안녕하세요 👋</div>
+        <h2 class="auth-title" id="auth-title">Create your account</h2>
+        <p class="auth-sub" id="auth-sub">Start your Korean learning journey</p>
+        <form class="auth-form" id="auth-form" autocomplete="on" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="auth-username">Username</label>
+            <input class="auth-input" id="auth-username" name="username" type="text"
+                   autocomplete="username" placeholder="e.g. koreanlover" spellcheck="false">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="auth-password">Password</label>
+            <input class="auth-input" id="auth-password" name="password" type="password"
+                   autocomplete="new-password" placeholder="At least 4 characters">
+          </div>
+          <div class="auth-error hidden" id="auth-error"></div>
+          <button class="auth-submit" type="submit" id="auth-submit">Create Account</button>
+        </form>
+        <p class="auth-toggle-p">
+          <span id="auth-toggle-text">Already have an account?</span>
+          <button class="auth-toggle-btn" id="auth-toggle-btn" type="button">Log in</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ HOME VIEW ═══════════════════ -->
+  <div id="view-home" class="view">
+
+    <!-- NAV -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">
+          <span class="logo-k">K-</span><span class="logo-en">Fluency</span>
+        </div>
+        <div class="nav-right">
+          <div class="user-chip hidden" id="nav-user-chip">
+            <span id="nav-username"></span>
+            <button class="btn-logout" id="btn-logout" title="Log out">&#x2715;</button>
+          </div>
+          <button id="pwa-install-btn" class="pwa-install-btn hidden" title="Install app">&#128247; Install</button>
+          <div class="level-chip" id="nav-level-chip">
+            <span class="level-chip-lv">Lv.</span><span id="nav-level-num">1</span>
+          </div>
+          <div class="streak-chip" id="nav-streak-chip">
+            <span>🔥</span>
+            <span id="chip-count">0</span>
+            <span class="chip-label">day streak</span>
+          </div>
+          <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="icon-moon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- XP bar (thin line below nav) -->
+    <div class="nav-xp-track"><div class="nav-xp-fill" id="nav-xp-fill"></div></div>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-pill anim-hero" style="--i:0">안녕하세요 👋</div>
+          <h1 class="hero-h anim-hero" style="--i:1">
+            Learn Korean<br>
+            <span class="hero-accent">the natural way.</span>
+          </h1>
+          <p class="hero-p anim-hero" style="--i:2">
+            Build real fluency through reading &amp; shadowing.<br>
+            Real sentences, real rhythm, real confidence.
+          </p>
+          <div class="hero-actions anim-hero" style="--i:3">
+            <button class="btn-hero-cta" id="hero-cta">Start Learning ›</button>
+            <div class="hero-streak-meta" id="hero-streak-meta">
+              <span class="meta-fire">🔥</span>
+              <span id="hero-meta-text">Start your streak today!</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-deco" aria-hidden="true">
+          <div class="bubble b1">한</div>
+          <div class="bubble b2">국</div>
+          <div class="bubble b3">어</div>
+          <div class="bubble b4">배</div>
+          <div class="bubble b5">워</div>
+          <div class="bubble b6">요</div>
+          <div class="bubble b7">안녕</div>
+          <div class="bubble b8">감사</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats-section">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <span class="stat-ico">🔥</span>
+          <span class="stat-val" id="sv-streak">0</span>
+          <span class="stat-lbl">Day Streak</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <span class="stat-ico">🗣️</span>
+          <span class="stat-val" id="sv-sentences">0</span>
+          <span class="stat-lbl">Sentences</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <span class="stat-ico">📚</span>
+          <span class="stat-val" id="sv-started">0</span>
+          <span class="stat-lbl">Topics Started</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <span class="stat-ico">🏆</span>
+          <span class="stat-val" id="sv-done">0</span>
+          <span class="stat-lbl">Completed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- XP PROGRESS CARD -->
+    <div id="xp-progress-section" class="xp-progress-section">
+      <div class="section-inner">
+        <div class="xp-progress-card">
+          <div class="xpc-top">
+            <div class="xpc-level-badge">
+              <span class="xpc-lv-label">Lv.</span><span id="xpc-level-num">1</span>
+            </div>
+            <div class="xpc-info">
+              <div class="xpc-level-name" id="xpc-level-name">Beginner</div>
+              <div class="xpc-xp-text" id="xpc-xp-text">0 / 100 XP to Level 2</div>
+            </div>
+          </div>
+          <div class="xpc-bar-track">
+            <div class="xpc-bar-fill" id="xpc-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY GOAL CARD -->
+    <div class="daily-goal-section">
+      <div class="section-inner">
+        <div class="daily-goal-card">
+          <div class="dg-ring-col">
+            <div class="daily-ring-wrap">
+              <svg class="daily-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-bg"   cx="50" cy="50" r="44"/>
+                <circle class="ring-fill" cx="50" cy="50" r="44"
+                  id="daily-ring-fill"
+                  stroke-dasharray="276.46"
+                  stroke-dashoffset="276.46"
+                  transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="daily-ring-center">
+                <div class="daily-ring-xp" id="daily-ring-xp">0</div>
+                <div class="daily-ring-sub">XP today</div>
+              </div>
+            </div>
+          </div>
+          <div class="dg-info-col">
+            <div class="dg-title">Daily Goal</div>
+            <div class="dg-progress-text" id="dg-progress-text">0 / 50 XP</div>
+            <div class="dg-status" id="dg-status">50 XP to go today</div>
+            <div class="goal-pills">
+              <button class="goal-pill" data-goal="20">20 XP</button>
+              <button class="goal-pill active" data-goal="50">50 XP</button>
+              <button class="goal-pill" data-goal="100">100 XP</button>
+              <button class="goal-pill" data-goal="200">200 XP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOCAB REVIEW CARD -->
+    <div id="vocab-review-section" class="vocab-review-section hidden">
+      <div class="section-inner">
+        <div class="vocab-review-card">
+          <div class="vrc-left">
+            <span class="vrc-emoji">🃏</span>
+            <div class="vrc-text">
+              <div class="vrc-title">Word Review</div>
+              <div class="vrc-sub" id="vrc-sub-text">0 words due</div>
+            </div>
+          </div>
+          <button class="vrc-btn" id="vrc-btn">Review →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTINUE BANNER -->
+    <div id="continue-wrap" class="continue-wrap hidden">
+      <div class="section-inner">
+        <div class="continue-card" id="continue-card">
+          <div class="continue-left">
+            <p class="continue-eyebrow">Continue where you left off</p>
+            <p class="continue-name" id="continue-name"></p>
+            <p class="continue-sub" id="continue-sub-text"></p>
+          </div>
+          <button class="btn-continue" id="btn-continue">Resume ›</button>
+          <div class="continue-prog-bar">
+            <div class="continue-prog-fill" id="continue-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY STREAK -->
+    <section class="streak-section fade-in-section">
+      <div class="section-inner">
+        <div class="section-hd">
+          <div>
+            <h2 class="sec-h">Daily Streak</h2>
+            <p class="sec-sub">Practice every day to build momentum</p>
+          </div>
+          <div class="streak-badge-main" id="streak-badge-main">
+            🔥&thinsp;<span id="streak-num-main">0</span>&thinsp;days
+          </div>
+        </div>
+        <div class="week-row" id="week-row"></div>
+        <p class="streak-hint" id="streak-hint">Complete a topic today to start your streak!</p>
+      </div>
+    </section>
+
+    <!-- TOPICS HEADER + SEARCH -->
+    <section class="discover-section fade-in-section">
+      <div class="section-inner">
+        <h2 class="sec-h">All Topics</h2>
+        <div class="search-wrap">
+          <svg class="search-ico" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" class="search-input" type="text" placeholder="Search topics…" autocomplete="off" spellcheck="false">
+          <button id="search-clear" class="search-clear hidden">&#10005;</button>
+        </div>
+        <div class="cat-row" id="cat-row">
+          <button class="cat-pill active" data-cat="all">All</button>
+          <button class="cat-pill" data-cat="Greetings">👋 Greetings</button>
+          <button class="cat-pill" data-cat="Food &amp; Drinks">🍜 Food &amp; Drinks</button>
+          <button class="cat-pill" data-cat="Shopping">🛍️ Shopping</button>
+          <button class="cat-pill" data-cat="Travel">✈️ Travel</button>
+          <button class="cat-pill" data-cat="Daily Life">🌙 Daily Life</button>
+          <button class="cat-pill" data-cat="Romance">💕 Romance</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPICS GRID -->
+    <section class="grid-section">
+      <div class="section-inner">
+        <div class="topics-grid" id="main-grid"></div>
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-ico">🔍</div>
+          <p>No topics found for "<em id="empty-query"></em>"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="stories-section fade-in-section">
+      <div class="section-inner">
+        <div class="section-hd">
+          <div>
+            <h2 class="sec-h">&#128218; Stories</h2>
+            <p class="sec-sub">Read full Korean passages with audio &amp; translation</p>
+          </div>
+        </div>
+        <div class="passages-grid" id="passages-grid"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-logo">
+          <span class="logo-k">K-</span><span class="logo-en">Fluency</span>
+        </span>
+        <span class="footer-tag">Learn Korean through reading &amp; shadowing</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ═══════════════════ PRACTICE VIEW ═══════════════════ -->
+  <div id="view-practice" class="view">
+
+    <div class="prac-header">
+      <button id="btn-back" class="btn-back">&#8592; Topics</button>
+      <div class="prac-title-wrap">
+        <span id="prac-emoji" class="prac-emoji"></span>
+        <span id="prac-title" class="prac-title-text"></span>
+      </div>
+      <span id="prac-progress" class="prac-progress"></span>
+    </div>
+    <div class="pbar-track"><div id="pbar" class="pbar"></div></div>
+
+    <div class="prac-body">
+
+      <div id="panel-sentence">
+        <div class="sentence-card">
+          <div id="el-korean" class="korean-text"></div>
+          <div id="el-roman" class="roman-text"></div>
+          <div class="trans-wrap">
+            <button id="btn-trans" class="btn-trans">Show English</button>
+            <div id="el-english" class="english-text hidden"></div>
+          </div>
+        </div>
+        <div class="controls-row">
+          <button id="btn-slow"   class="btn-ctrl ctrl-slow">🐢 Slow</button>
+          <button id="btn-play"   class="btn-ctrl ctrl-play">&#9654; Play</button>
+          <button id="btn-repeat" class="btn-ctrl ctrl-rpt">&#8635; Repeat</button>
+        </div>
+        <div class="nav-row">
+          <button id="btn-prev" class="btn-nav">&#8592; Prev</button>
+          <button id="btn-next" class="btn-nav btn-nav-fwd">Next &#8594;</button>
+        </div>
+        <p class="shadow-tip">&#128066; Listen &nbsp;&rarr;&nbsp; &#128483;&#65039; Shadow &nbsp;&rarr;&nbsp; &#128257; Repeat until natural</p>
+        <div id="no-voice-warn" class="no-voice hidden">
+          Your browser may not support Korean TTS. Try Chrome or Edge for best results.
+        </div>
+      </div>
+
+      <div id="panel-complete" class="hidden">
+        <div class="complete-card">
+          <div class="complete-big">&#127881;</div>
+          <h2 class="complete-h">Topic Complete!</h2>
+          <p class="complete-sub" id="complete-sub"></p>
+          <div class="complete-btns">
+            <button id="btn-restart" class="btn-primary">Practice Again</button>
+            <button id="btn-home-from-complete" class="btn-secondary">Back to Topics</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TOPIC DETAIL VIEW ═══════════════════ -->
+  <div id="view-topic" class="view">
+
+    <!-- sticky top bar -->
+    <div class="tp-topbar">
+      <button id="tp-btn-back" class="btn-back">&#8592; Topics</button>
+      <div class="tp-topbar-center">
+        <span id="tp-topbar-emoji"></span>
+        <span id="tp-topbar-title"></span>
+      </div>
+      <button id="tp-btn-practice" class="btn-practice-mode">&#9654; Practice Mode</button>
+    </div>
+
+    <!-- hero header -->
+    <div class="tp-hero">
+      <div class="tp-hero-inner">
+        <div class="tp-hero-emoji" id="tp-hero-emoji"></div>
+        <div class="tp-hero-badges">
+          <span class="tp-badge tp-badge-cat" id="tp-badge-cat"></span>
+          <span class="tp-badge tp-badge-diff" id="tp-badge-diff"></span>
+          <span class="tp-badge tp-badge-time" id="tp-badge-time">⏱ 0 min</span>
+          <span class="tp-badge tp-badge-count" id="tp-badge-count">0 sentences</span>
+        </div>
+        <h1 class="tp-hero-title" id="tp-hero-title"></h1>
+        <p class="tp-hero-desc" id="tp-hero-desc"></p>
+      </div>
+    </div>
+
+    <!-- tab bar -->
+    <div class="tp-tabbar" id="tp-tabbar">
+      <button class="tp-tab active" data-tab="practice">🎙️ Practice</button>
+      <button class="tp-tab" data-tab="vocab">📖 Vocabulary</button>
+      <button class="tp-tab" data-tab="dialogue">💬 Dialogue</button>
+      <button class="tp-tab" data-tab="reading">📰 Reading</button>
+    </div>
+
+    <!-- tab content -->
+    <div class="tp-body">
+
+      <!-- ── PRACTICE TAB ── -->
+      <div id="tp-pane-practice" class="tp-pane active">
+        <div class="tp-inner">
+          <!-- pronunciation tips -->
+          <div class="tp-tips-wrap" id="tp-tips-wrap"></div>
+          <!-- shadowing sentences -->
+          <div class="tp-sentence-list" id="tp-sentence-list"></div>
+        </div>
+      </div>
+
+      <!-- ── VOCABULARY TAB ── -->
+      <div id="tp-pane-vocab" class="tp-pane hidden">
+        <div class="tp-inner">
+          <h3 class="tp-section-heading">Key Vocabulary</h3>
+          <div class="tp-vocab-grid" id="tp-vocab-grid"></div>
+          <h3 class="tp-section-heading" style="margin-top:32px;">Common Expressions</h3>
+          <div class="tp-expr-list" id="tp-expr-list"></div>
+        </div>
+      </div>
+
+      <!-- ── DIALOGUE TAB ── -->
+      <div id="tp-pane-dialogue" class="tp-pane hidden">
+        <div class="tp-inner">
+          <div class="tp-scene-box" id="tp-scene-box"></div>
+          <div class="tp-chat" id="tp-chat"></div>
+        </div>
+      </div>
+
+      <!-- ── READING TAB ── -->
+      <div id="tp-pane-reading" class="tp-pane hidden">
+        <div class="tp-inner">
+          <div class="reading-level-bar" id="reading-level-bar">
+            <button class="reading-level-btn active" data-level="easy">🟢 Easy <span class="lvl-count">10</span></button>
+            <button class="reading-level-btn" data-level="medium">🟡 Medium <span class="lvl-count">15</span></button>
+            <button class="reading-level-btn" data-level="hard">🔴 Hard <span class="lvl-count">20</span></button>
+          </div>
+          <div class="reading-passage" id="reading-passage"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ READER VIEW ═══════════════════ -->
+  <div id="view-reader" class="view">
+
+    <!-- topbar -->
+    <div class="reader-topbar">
+      <button id="reader-btn-back" class="btn-back">&#8592; Back</button>
+      <div class="reader-topbar-center">
+        <span id="reader-topbar-emoji"></span>
+        <span id="reader-topbar-title"></span>
+      </div>
+      <div class="reader-topbar-right">
+        <button id="reader-btn-quiz" class="btn-reader-quiz">&#128221; Quiz</button>
+        <button id="reader-btn-trans-toggle" class="btn-reader-trans-toggle">EN</button>
+      </div>
+    </div>
+
+    <!-- article body -->
+    <div class="reader-scroll-area">
+      <div class="reader-article">
+        <h1 class="reader-article-title" id="reader-article-title"></h1>
+        <div id="reader-article-body"></div>
+        <div class="reader-translation hidden" id="reader-translation">
+          <span class="reader-trans-label">&#127468;&#127463; English Translation</span>
+          <div class="reader-trans-body" id="reader-trans-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- sticky music player -->
+    <div class="reader-player">
+      <div class="reader-progress-bar">
+        <div class="reader-progress-fill" id="reader-progress-fill"></div>
+      </div>
+      <div class="reader-player-inner">
+        <div class="reader-player-left">
+          <span class="reader-sent-info" id="reader-sent-info">1 / 1</span>
+        </div>
+        <div class="reader-player-center">
+          <button id="reader-btn-prev" class="reader-ctrl-btn" title="Previous sentence">&#9198;</button>
+          <button id="reader-btn-play" class="reader-ctrl-btn reader-ctrl-play" title="Play / Pause"></button>
+          <button id="reader-btn-next" class="reader-ctrl-btn" title="Next sentence">&#9197;</button>
+        </div>
+        <div class="reader-player-right">
+          <select id="reader-speed-select" class="reader-speed-select" title="Playback speed">
+            <option value="0.7">0.7×</option>
+            <option value="0.9" selected>0.9×</option>
+            <option value="1">1×</option>
+            <option value="1.2">1.2×</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════ QUIZ VIEW ═══════════════════ -->
+  <div id="view-quiz" class="view">
+
+    <div class="quiz-topbar">
+      <button id="quiz-btn-back" class="btn-back">&#8592; Story</button>
+      <span class="quiz-topbar-title" id="quiz-topbar-title"></span>
+      <span></span>
+    </div>
+
+    <!-- Question panel -->
+    <div id="quiz-question-wrap" class="quiz-wrap">
+      <div class="quiz-header">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+        <span class="quiz-counter" id="quiz-counter">1 / 5</span>
+      </div>
+      <p class="quiz-type-label" id="quiz-type-label">What does this sentence mean in English?</p>
+      <div class="quiz-prompt-wrap">
+        <div class="quiz-prompt quiz-prompt-ko" id="quiz-prompt"></div>
+      </div>
+      <div class="quiz-options" id="quiz-options"></div>
+    </div>
+
+    <!-- Result panel -->
+    <div id="quiz-result-wrap" class="quiz-wrap hidden">
+      <div class="quiz-result-inner">
+        <div class="qr-emoji" id="qr-emoji">&#127881;</div>
+        <div class="qr-msg" id="qr-msg">Perfect score!</div>
+        <div class="qr-score" id="qr-score">5 / 5</div>
+        <div class="qr-pct-bar"><div class="qr-pct-fill" id="qr-pct-fill" style="width:0%"></div></div>
+        <div class="qr-xp" id="qr-xp">+70 XP earned</div>
+        <div class="qr-btns">
+          <button id="qr-btn-retry" class="btn-secondary">Try again</button>
+          <button id="qr-btn-story" class="btn-secondary">Back to story</button>
+          <button id="qr-btn-home" class="btn-primary-full">Home</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════ VOCAB VIEW ═══════════════════ -->
+  <div id="view-vocab" class="view">
+
+    <div class="vocab-topbar">
+      <button id="vocab-btn-back" class="btn-back">&#8592; Back</button>
+      <span class="vocab-topbar-title">My Vocabulary</span>
+      <span id="vocab-due-count" class="vocab-due-badge hidden"></span>
+    </div>
+
+    <!-- List subview -->
+    <div id="vocab-list-view" class="vocab-subview">
+      <div class="vocab-list-header">
+        <span id="vocab-total-count" class="vocab-total-count">0 words</span>
+        <button id="vocab-btn-review" class="btn-start-review hidden">Review now ›</button>
+      </div>
+      <div id="vocab-cards-list" class="vocab-cards-list"></div>
+    </div>
+
+    <!-- Flashcard review subview -->
+    <div id="vocab-review-view" class="vocab-subview hidden">
+      <div class="fc-progress-wrap">
+        <span id="fc-progress-text" class="fc-progress-text">1 / 1</span>
+        <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="fc-stage">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-front" id="fc-front">
+            <div class="fc-word" id="fc-word"></div>
+            <div class="fc-tap-hint" id="fc-tap-hint">Tap to reveal</div>
+          </div>
+          <div class="fc-back hidden" id="fc-back">
+            <div class="fc-word" id="fc-word-back"></div>
+            <div class="fc-divider"></div>
+            <div class="fc-sentence-ko" id="fc-sentence-ko"></div>
+            <div class="fc-sentence-en" id="fc-sentence-en"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-rate-btns hidden" id="fc-rate-btns">
+        <button class="fc-btn fc-btn-hard" id="fc-btn-hard">
+          <span class="fc-btn-label">Hard</span>
+          <span class="fc-btn-sub">+1 day</span>
+        </button>
+        <button class="fc-btn fc-btn-good" id="fc-btn-good">
+          <span class="fc-btn-label">Good</span>
+          <span class="fc-btn-sub">few days</span>
+        </button>
+        <button class="fc-btn fc-btn-easy" id="fc-btn-easy">
+          <span class="fc-btn-label">Easy</span>
+          <span class="fc-btn-sub">+7 days</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Done subview -->
+    <div id="vocab-done-view" class="vocab-subview hidden">
+      <div class="vocab-done-inner">
+        <div class="vocab-done-emoji">&#127881;</div>
+        <h2 class="vocab-done-title">All caught up!</h2>
+        <p class="vocab-done-sub">No words due for review right now.</p>
+        <button id="vocab-done-browse" class="btn-secondary">Browse saved words</button>
+        <button id="vocab-done-back" class="btn-primary-full">Back to Home</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- XP toast -->
+  <div id="xp-toast" class="xp-toast"></div>
+
+  <!-- Daily goal reached banner -->
+  <div id="dg-goal-reached" class="dg-goal-reached">
+    <div class="dg-gr-inner">&#127919; Daily goal reached!</div>
+  </div>
+
+  <!-- Level-up banner -->
+  <div id="levelup-banner" class="levelup-banner">
+    <div class="lu-inner">
+      <div class="lu-star">&#11088;</div>
+      <div class="lu-title">Level Up!</div>
+      <div class="lu-level" id="lu-level">Level 2</div>
+      <div class="lu-name" id="lu-name">Elementary</div>
+    </div>
+  </div>
+
+  <!-- Word popup (bottom sheet) -->
+  <div id="word-popup-backdrop" class="word-popup-backdrop"></div>
+  <div id="word-popup" class="word-popup">
+    <div class="wp-header">
+      <div class="wp-word" id="wp-word"></div>
+      <button id="wp-btn-close" class="wp-close">&#10005;</button>
+    </div>
+    <div class="wp-context">
+      <div class="wp-sentence-ko" id="wp-sentence-ko"></div>
+      <div class="wp-sentence-en" id="wp-sentence-en"></div>
+    </div>
+    <div class="wp-actions">
+      <button id="wp-btn-play" class="wp-btn wp-btn-play">&#9654; Play from here</button>
+      <button id="wp-btn-save" class="wp-btn wp-btn-save">&#65291; Save word</button>
+    </div>
+  </div>
+
+  <!-- data -->
+  <script src="data/passages.js"></script>
+  <script src="data/data.js"></script>
+  <script src="data/readings.js"></script>
+  <!-- core modules -->
+  <script src="js/store.js"></script>
+  <script src="js/streak.js"></script>
+  <script src="js/theme.js"></script>
+  <!-- feature modules -->
+  <script src="js/speech.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/reading.js"></script>
+  <script src="js/xp.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/topic.js"></script>
+  <script src="js/vocab.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/reader.js"></script>
+  <!-- entry point -->
+  <script src="js/main.js"></script>
+
+  <!-- PWA: service worker + install prompt -->
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch(err => console.warn('SW registration failed:', err));
+      });
+    }
+
+    // Install prompt (Android Chrome / desktop)
+    let _installPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      _installPrompt = e;
+      document.getElementById('pwa-install-btn')?.classList.remove('hidden');
+    });
+    document.getElementById('pwa-install-btn')?.addEventListener('click', async () => {
+      if (!_installPrompt) return;
+      _installPrompt.prompt();
+      const { outcome } = await _installPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('pwa-install-btn')?.classList.add('hidden');
+      }
+      _installPrompt = null;
+    });
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('pwa-install-btn')?.classList.add('hidden');
+      _installPrompt = null;
+    });
+
+    // Sync theme-color meta with app theme
+    const _themeObserver = new MutationObserver(() => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      document.getElementById('meta-theme-color')?.setAttribute('content', dark ? '#0b0c18' : '#4f46e5');
+    });
+    _themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  </script>
+</body>
+</html>

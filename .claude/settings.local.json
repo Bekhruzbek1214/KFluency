@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"c:\\\\Users\\\\User\\\\OneDrive\\\\Desktop\\\\KFluency\\\\index.html\")",
+      "Bash(mkdir \"c:\\\\Users\\\\User\\\\OneDrive\\\\Desktop\\\\KFluency\\\\js\")",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\User\\\\OneDrive\\\\Desktop\\\\KFluency\\\\js\" | Select-Object Name, @{N='Lines';E={\\(Get-Content $_.FullName | Measure-Object -Line\\).Lines}} | Format-Table -AutoSize)",
+      "Bash(npm --version)",
+      "Bash(npm init *)",
+      "Bash(npm install *)"
+    ]
+  }
+}
